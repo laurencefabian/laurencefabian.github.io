@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laurence Fabian | Developer Portfolio</title>
+<meta name="description" content="Laurence Fabian, Computer Systems Technology student at Saskatchewan Polytechnic in Saskatoon. Projects, skills, and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work with play: a developer portfolio presented like an esports broadcast
+   IDEA a tournament stream: player intro, live stat bar, match select, replays, loadout, invite to team
+   PICTURE the containers page he built, playable, framed as a replay window beside the player intro
+   COLOUR deep violet ground, lilac for the player, orchid pink for highlights and work in progress
+   TYPE Rajdhani 700 uppercase for broadcast titles + Inter for reading, JetBrains Mono for code
+   LAYOUT intro left and replay right, full-width stat bar under both; phone stacks intro, stat bar, replay */
+:root{--bg:#0c0a17;--panel:#16122c;--panel2:#1e1839;--ink:#f2eeff;--soft:#b3abd2;--line:#30295a;--cyan:#c4a7ff;--pink:#f06bb4;--gold:#ffd166;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+section,footer,.match{scroll-margin-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Rajdhani,Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0}
+a{color:var(--cyan)}
+.wrap{max-width:1240px;margin:0 auto}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(44px,6vw,88px)}
+.top{position:sticky;top:0;z-index:10;background:rgba(12,10,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.topin{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;min-height:60px;padding-block:8px}
+.logo{font:700 20px Rajdhani,sans-serif;background:var(--cyan);color:#1c1033;padding:4px 14px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 20px;flex:1}
+.top nav a{color:var(--soft);text-decoration:none;font:700 16px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.top nav a:hover{color:var(--ink)}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);white-space:nowrap}
+.status i{width:9px;height:9px;border-radius:50%;background:#2bd67b;box-shadow:0 0 0 4px rgba(43,214,123,.18)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#0d0a1c 0%,#1d1642 50%,#2e1240 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(196,167,255,.07) 120px 122px);pointer-events:none}
+.hero .wrap{position:relative}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,64px) 28px}
+.tag{display:inline-block;font:700 14px Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--pink);color:#fff;padding:4px 16px 4px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.intro h1{font-size:clamp(52px,8vw,104px);margin:16px 0 10px;line-height:.9}
+.intro h1 span{display:block;color:var(--cyan)}
+.role{font:700 clamp(18px,2vw,22px) Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:16px}
+.lede{font-size:17px;color:#ddd6f5;max-width:44ch;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;font:700 17px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn.on{background:var(--cyan);color:#1c1033}
+.btn.ghost{background:#251d4c;color:var(--ink);box-shadow:inset 0 0 0 1px #4c3f88}
+.btn:hover{filter:brightness(1.12)}
+.replay{background:var(--panel);border:1px solid #3d3373;position:relative}
+.replay-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#130f28;border-bottom:1px solid #3d3373}
+.replay-h b{font:700 15px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.replay-h b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--pink);vertical-align:1px}
+.replay-h span{font-size:13px;color:var(--soft);white-space:nowrap}
+.replay-b{padding:16px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{font:700 14px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:6px 12px;min-height:34px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row code{font:500 13px "JetBrains Mono",monospace;color:var(--cyan)}
+.row span{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font:700 13px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:3px 10px;white-space:nowrap}
+.pill.Available{background:#103a2b;color:#8ff0c4}
+.pill.Checked{background:#13265a;color:#a9c4ff}
+.pill.Overdue{background:#3d2c08;color:#ffd166}
+.pill.Missing{background:#4a1438;color:#ffb3da}
+.empty{padding:14px 0;color:var(--soft);font-size:14px}
+.cap{font-size:13px;color:var(--soft);margin-top:12px}
+.statbar{position:relative;display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));border:1px solid #3d3373;background:#130f28;margin-bottom:clamp(36px,5vw,56px)}
+.statbar>div{padding:14px 18px;border-left:1px solid #3d3373}
+.statbar>div:first-child{border-left:0}
+.statbar small{display:block;font:700 13px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--soft)}
+.statbar b{font:700 clamp(26px,3vw,34px) Rajdhani,sans-serif;color:var(--ink);white-space:nowrap}
+.xp{display:flex;align-items:center;gap:12px;margin-top:6px}
+.xp-bar{flex:1;height:12px;background:#231c46;overflow:hidden;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.xp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width 1.2s ease}
+.xp b{font-size:24px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid var(--line);position:relative}
+.sec-h::after{content:"";position:absolute;left:0;bottom:-2px;width:120px;height:2px;background:linear-gradient(90deg,var(--pink),var(--cyan))}
+.sec-h h2{font-size:clamp(36px,5vw,56px)}
+.sec-h p{margin:0;color:var(--soft);max-width:52ch}
+.kick{display:block;font:700 14px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--pink);margin-bottom:6px}
+.alt{background:#0c0f1f;border-block:1px solid var(--line)}
+.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about p{margin:0 0 16px;max-width:66ch}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cyan)}
+.card-h{font:700 14px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--pink);padding:14px 18px 0}
+.facts{padding:6px 18px 10px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts span{color:var(--soft)}
+.facts b{text-align:right;font-weight:600}
+.select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.mcard{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:18px;position:relative;transition:transform .15s,border-color .15s}
+.mcard:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.mcard h3{font-size:24px;margin:12px 0 6px}
+.mcard p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.mcard em{font:700 14px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);font-style:normal}
+.result{display:inline-block;font:700 13px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;background:#2b2052;color:#e2d4ff}
+.wip .result{background:#4a1438;color:#ffb3da}
+.match{background:var(--panel);border:1px solid var(--line);margin-top:24px;scroll-margin-top:80px}
+.match-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px;background:linear-gradient(90deg,#1f1944,#151032);border-bottom:1px solid var(--line);border-left:4px solid var(--cyan)}
+.match.wip .match-h{border-left-color:var(--pink)}
+.match-h h3{font-size:clamp(22px,2.6vw,30px);flex:1 1 320px}
+.match-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,44px);padding:clamp(18px,2.4vw,28px)}
+.meta{color:var(--soft);font-size:14px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tags span{font-size:13px;padding:3px 10px;background:var(--panel2);border:1px solid var(--line)}
+.match h4{font-size:18px;margin:18px 0 6px;color:var(--cyan);letter-spacing:.04em}
+.match p{margin:0}
+.code{align-self:start;position:sticky;top:80px}
+.code p{font-size:13px;color:var(--soft);margin:0 0 6px}
+pre{margin:0;overflow-x:auto;background:#0b0816;border:1px solid var(--line);color:#ece6ff;padding:16px 18px;font:12.5px/1.6 "JetBrains Mono",monospace;max-height:560px}
+pre .c{color:#8c82b3}
+pre .k{color:#ff9db7}
+.exp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.job{position:relative;padding:0 0 28px 28px;border-left:2px solid var(--line)}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;background:var(--cyan);transform:rotate(45deg)}
+.job.now::before{background:var(--pink)}
+.job h3{font-size:clamp(22px,2.4vw,28px)}
+.job .meta{margin:6px 0 8px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:4px}
+.why{margin:10px 0 0;font-size:15px;color:#ddd6f5;background:#1c163c;border-left:3px solid var(--pink);padding:8px 12px}
+.edu{padding:6px 18px 18px}
+.edu h3{font-size:24px;margin:6px 0 6px}
+.edu ul{margin:12px 0 0;padding-left:20px}
+.edu li{margin-bottom:6px}
+.loadout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.slot{background:var(--panel);border:1px solid var(--line);padding:18px;position:relative}
+.slot::before{content:"";position:absolute;top:0;left:0;width:40px;height:3px;background:var(--cyan)}
+.slot h3{font-size:20px;margin-bottom:12px}
+.slot ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.slot li{font-size:14px;padding:4px 10px;background:var(--panel2);border:1px solid var(--line)}
+.skillgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk{display:block!important}
+.sk li{background:none!important;border:0!important;padding:0 0 0 18px!important;margin-bottom:10px;position:relative;font-size:15px!important;line-height:1.55}
+.sk li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--cyan);transform:rotate(45deg)}
+.glance{margin-top:24px;background:var(--panel);border:1px solid var(--line);padding:18px}
+.glance h3{font-size:18px;margin-bottom:12px;color:var(--soft)}
+.glance ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.glance li{font-size:13.5px;padding:4px 10px;background:var(--panel2);border:1px solid var(--line)}
+.off{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hobby{background:var(--panel);border:1px solid var(--line);padding:18px}
+.hobby svg{width:56px;height:56px;display:block;margin-bottom:12px}
+.hobby b{font:700 22px Rajdhani,sans-serif;text-transform:uppercase;display:block}
+.hobby span{font-size:14px;color:var(--soft)}
+footer{position:relative;overflow:hidden;background:linear-gradient(110deg,#0d0a1c 0%,#1d1642 55%,#2e1240 100%);border-top:1px solid var(--line)}
+footer::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(240,107,180,.05) 120px 122px);pointer-events:none}
+.contact{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact h2{font-size:clamp(44px,6vw,80px);line-height:.9;margin:10px 0 14px}
+.contact h2 span{color:var(--cyan)}
+.contact p{color:#ddd6f5;max-width:44ch;margin:0}
+.lines{background:rgba(19,15,40,.85);border:1px solid #3d3373}
+.lines div{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid #3d3373}
+.lines div:last-child{border-bottom:0}
+.lines span{color:var(--soft);font:700 14px Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.lines a,.lines b{color:var(--ink);font-weight:600;overflow-wrap:anywhere;text-align:right}
+.small{position:relative;font-size:13px;color:var(--soft);margin-top:32px}
+@media(max-width:900px){.skillgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.heroin,.about,.match-b,.contact,.exp{grid-template-columns:minmax(0,1fr)}.code{position:static}.select,.loadout{grid-template-columns:minmax(0,1fr)}.off{grid-template-columns:repeat(2,minmax(0,1fr))}.statbar{grid-template-columns:repeat(3,minmax(0,1fr))}.statbar>div:first-child{grid-column:1/-1;border-bottom:1px solid #3d3373}.statbar>div:nth-child(2){border-left:0}.status{display:none}}
+@media(max-width:620px){.skillgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hobby b{font-size:18px}.hobby{padding:14px}.statbar small{letter-spacing:.03em;font-size:12px}.row{grid-template-columns:5em minmax(0,1fr) auto;gap:8px}.statbar b{font-size:22px}.statbar>div{padding:12px}.top nav{gap:4px 14px}.top nav a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.xp-bar i{transition:none}.mcard{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="top pad">
+  <div class="wrap topin">
+    <a class="logo" href="#home">LF</a>
+    <nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
+    <div class="status"><i></i>Open to development, networking, and security roles</div>
+  </div>
+</div>
+
+<header class="hero pad" id="home">
+  <div class="wrap heroin">
+    <div class="intro">
+      <span class="tag">Player intro</span>
+      <h1>Laurence <span>Fabian</span></h1>
+      <div class="role">Developer and IT student · Saskatoon, SK</div>
+      <p class="lede">Computer Systems Technology student at Saskatchewan Polytechnic, building web and mobile applications that people rely on.</p>
+      <div class="btns"><a class="btn on" href="#projects">View my projects</a><a class="btn ghost" href="https://www.linkedin.com/in/laurence-fabian-9b5035433/">LinkedIn</a><a class="btn ghost" href="https://github.com/laurencefabian">GitHub</a></div>
+    </div>
+    <div class="replay" aria-label="The containers page I built, recreated with sample data">
+      <div class="replay-h"><b>Highlight: Containers page</b><span id="count"></span></div>
+      <div class="replay-b">
+        <div class="chips" id="chips"></div>
+        <div class="rows" id="rows"></div>
+        <div class="cap">A recreation of the containers table I built for Release 1 of a real client project, using sample data. It is not the finished product: the real page is still in development. Try the filters.</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="statbar">
+      <div><small id="lvl">Year 2 · Progress to graduation</small><div class="xp"><div class="xp-bar"><i id="xpb"></i></div><b id="xpt">0%</b></div></div>
+      <div><small>Projects</small><b>3</b></div>
+      <div><small>Languages</small><b>6</b></div>
+      <div><small>Graduating</small><b>June 2027</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band pad" id="about">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Player bio</span><h2>About me</h2></div><p>Who I am, why I'm in tech, and where I'm headed.</p></div>
+    <div class="about">
+      <div>
+        <p>Hi, I'm Laurence Fabian, a second-year Computer Systems Technology student at Saskatchewan Polytechnic in Saskatoon.</p>
+        <p>Gaming first made me curious about how software works. Writing G-code for Haas lathes and mills in my job as a CNC machine operator turned that curiosity into a career goal. Before that, I spent years in hotels and restaurants, where I learned to catch errors early and keep customers in mind.</p>
+        <p>I am currently learning to build web and mobile applications with JavaScript, TypeScript, Java, C#, and SQL. Right now, my team is building a container tracking system for Saskatchewan Polytechnic's Hospitality Services, our first real client, so staff can see who has each reusable food container and which ones are overdue or missing. For an assignment in my first-year Android course, I built an application, tested on the Android emulator, that saves Dota 2 match stats to a local database, which turned the game that first got me curious into my own working software.</p>
+        <p>Across every job I've had, I've come to value accuracy, clear communication, and owning my work, and I bring those same values to how I write and test code. After graduating in June 2027, I want to start as a junior developer, or in a networking or cybersecurity role, on a team that values mentorship. My program covers all three, and I enjoy the problem solving in each. I'm changing careers, and learning from experienced developers is the fastest way for me to grow. I also want to build software people rely on, because in hotels and on the shop floor I've seen how much a team's day depends on tools that simply work.</p>
+      </div>
+      <div class="card">
+        <div class="card-h">Player stats</div>
+        <div class="facts">
+          <div><span>Program</span><b>Computer Systems Technology</b></div>
+          <div><span>School</span><b>Saskatchewan Polytechnic</b></div>
+          <div><span>Graduating</span><b>June 2027</b></div>
+          <div><span>Working as</span><b>CNC Machine Operator</b></div>
+          <div><span>Before that</span><b>Hotel guest services and reservations</b></div>
+          <div><span>Based in</span><b>Saskatoon, SK</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pad alt" id="projects">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Match select</span><h2>Projects</h2></div><p>Three projects, what I did in each, how I did it, why it matters, and the code behind it.</p></div>
+    <div class="select">
+      <a class="mcard wip" href="#p1"><span class="result">In progress</span><h3>Container Tracking System</h3><p>Real client · Next.js, TypeScript, Supabase</p><em>View project</em></a>
+      <a class="mcard" href="#p2"><span class="result">Completed</span><h3>Dice Games Platform</h3><p>Team project · JavaScript, Bootstrap, Cypress</p><em>View project</em></a>
+      <a class="mcard" href="#p3"><span class="result">Completed</span><h3>Neighborhood Community Hub</h3><p>Team of 5 · Node.js, Express, MySQL</p><em>View project</em></a>
+    </div>
+
+    <article class="match wip" id="p1">
+      <div class="match-h"><h3>Reusable Container Tracking System</h3><span class="result">In progress · Release 1 shipped</span></div>
+      <div class="match-b">
+        <div>
+          <div class="meta">COSA280 IT Development Project 1 · Team project for a real client · 2026 to present (ongoing)</div>
+          <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Supabase (PostgreSQL)</span><span>Cypress</span><span>Docker</span><span>Git</span></div>
+          <h4>What was the project?</h4>
+          <p>In COSA280, our IT Development Project course, my team is building a website, an ongoing project that started in 2026, for Saskatchewan Polytechnic's Hospitality Services to track their reusable food containers: who has each one, when it comes back, and which ones are overdue or missing. It's our first project for a real client, so every feature has to meet requirements the client agrees to. For Release 1, I built the page where staff can see every container and filter them by status, working on my own. In the current release, I'm building the sign-in page with a partner, so staff and students only see what they need.</p>
+          <h4>How did I complete it?</h4>
+          <p>None of our tools were familiar to me, so I learned Next.js, TypeScript, and Supabase by working from our team's starter code, running the application locally in Docker, and building the page one acceptance criterion at a time. The page is written in TypeScript with Next.js and uses Ant Design components, as the project requires. For its data, I wrote a PostgreSQL view in Supabase that joins each container to its most recent transaction and works out its status: Available, Checked Out, Overdue, or Missing if it is more than 30 days past due. The view also keeps containers that have never been borrowed and turns each ID into text so staff can search it. I then added a status filter, made each checked-out container link to its transaction, and wrote Cypress end-to-end tests to check the filters and links. I solved two problems along the way. First, the status names in our acceptance criteria didn't match the values in my teammate's table, so I built the page around the table's real values instead of changing their work. Second, after another group's check-in feature was merged in, the tests failed on my own Supabase test database because it was missing what their feature needed. Instead of editing their approved code, I re-ran our team's shared SQL setup script so my database matched everyone else's, got the tests passing again, and kept my team updated.</p>
+          <h4>Why does it matter?</h4>
+          <p>My page was delivered in Release 1, so staff can find missing or overdue containers in seconds instead of searching by hand. The project taught me to pick up new tools quickly, to work in code that many people share, and to speak up when I'm stuck. I'm most proud of building it on my own with brand-new tools, and the sign-in page is now teaching me about website security and working closely with a partner.</p>
+        </div>
+        <div class="code">
+          <p>My SQL view that works out each container's status</p>
+<pre><span class="k">CREATE OR REPLACE VIEW</span> container_status <span class="k">AS</span>
+<span class="k">SELECT</span>
+  c.id, c.modelname, c.campus, c.timescheckedout,
+
+  <span class="c">-- the transaction id, only if the latest transaction is 'Check Out'</span>
+  <span class="k">CASE WHEN</span> t.transactiontype = 'Check Out' <span class="k">THEN</span> t.id <span class="k">END AS</span> transactionid,
+
+  <span class="c">-- determine the status of the container</span>
+  <span class="k">CASE</span>
+    <span class="k">WHEN</span> t.transactiontype = 'Check Out' <span class="k">AND</span> t.duedate &lt; CURRENT_DATE - 30 <span class="k">THEN</span> 'Missing'
+    <span class="k">WHEN</span> t.transactiontype = 'Check Out' <span class="k">AND</span> t.duedate &lt; CURRENT_DATE <span class="k">THEN</span> 'Overdue'
+    <span class="k">WHEN</span> t.transactiontype = 'Check Out' <span class="k">THEN</span> 'Checked Out'
+    <span class="k">ELSE</span> 'Available'
+  <span class="k">END AS</span> status,
+
+  <span class="c">-- UUID as text, for searching</span>
+  c.id::text <span class="k">AS</span> id_text
+<span class="k">FROM</span> containers c
+
+<span class="c">-- containers with no transactions still show up</span>
+<span class="k">LEFT JOIN</span> transactions t
+  <span class="k">ON</span> t.containerid = c.id
+  <span class="c">-- keep only each container's latest transaction</span>
+  <span class="k">AND</span> t.transactiondate = (
+    <span class="k">SELECT MAX</span>(x.transactiondate)
+    <span class="k">FROM</span> transactions x
+    <span class="k">WHERE</span> x.containerid = c.id
+  );</pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="match" id="p2">
+      <div class="match-h"><h3>Dice Games Platform</h3><span class="result">Completed</span></div>
+      <div class="match-b">
+        <div>
+          <div class="meta">COSA195 Systems Project · Team project · First year, spring 2026</div>
+          <div class="tags"><span>JavaScript</span><span>Bootstrap</span><span>Navigo</span><span>Cypress</span><span>json-server</span></div>
+          <h4>What was the project?</h4>
+          <p>In our first-year COSA195 Systems Project course in spring 2026, my team built a website where people can play several dice games, following a full development process from planning to a final demo. Each pair owned one game: my partner and I were responsible for craps, and I also helped prepare our class presentations.</p>
+          <h4>How did I complete it?</h4>
+          <p>We built the site with plain JavaScript, using Navigo to move between game pages, Bootstrap for layout, and json-server as a simple back end. My partner and I programmed the craps rules so the game knows when a player wins, loses, or keeps rolling, then wrote Cypress end-to-end tests that check each outcome. We also built a reusable help pop-up: a JavaScript function that takes a game's title, rules, and scoring rules, turns each list into HTML, and shows them in a Bootstrap slide-down panel. Because each game simply passes in its own rules, every teammate could add the same pop-up to their game with one function call.</p>
+          <h4>Why does it matter?</h4>
+          <p>Working with a partner taught me to split up the work and agree on how our code fits together before writing it. Building the help pop-up showed me how much time reusable code saves a whole team, and testing every outcome taught me that a feature isn't finished until it's proven to work. Next time, I would plan shared pieces like the pop-up at the start of the project, so the team could use them from day one.</p>
+        </div>
+        <div class="code">
+          <p>The reusable help pop-up my partner and I built (any game passes in its own rules)</p>
+<pre>export default function renderHelpPopup(
+    element = document.createElement(<span class="k">'h1'</span>),
+    params = { title: <span class="k">'How to Play'</span>, rules: [], scoringRules: [] }
+) {
+    const rulesHTML= (params.rules ?? []).reduce((str, rule) =&gt;
+        `${str}&lt;li&gt;${rule}&lt;/li&gt;`, <span class="k">''</span>);
+
+    const scoringHTML = (params.scoringRules ?? []).reduce((str, rule) =&gt;
+        `${str}&lt;li&gt;${rule}&lt;/li&gt;`, <span class="k">''</span>);
+
+    <span class="c">// Got example from web (https://getbootstrap.com/docs/5.0/components/offcanvas/)</span>
+    element.innerHTML = `
+        &lt;button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTop" aria-controls="offcanvasTop"&gt;?&lt;/button&gt;
+        &lt;div class="offcanvas offcanvas-top" tabindex="-1" id="offcanvasTop" aria-labelledby="offcanvasTopLabel"&gt;
+          &lt;div class="offcanvas-header"&gt;
+            &lt;h5 id="offcanvasTopLabel"&gt;Rules for ${params.title}&lt;/h5&gt;
+            &lt;button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"&gt;&lt;/button&gt;
+          &lt;/div&gt;
+            &lt;div class="offcanvas-body"&gt;
+              &lt;ol&gt;${rulesHTML}&lt;/ol&gt;
+              ${scoringHTML ? `&lt;p&gt;Rules for Scoring:&lt;/p&gt;
+              &lt;ol&gt;${scoringHTML}&lt;/ol&gt;` : <span class="k">''</span>}
+            &lt;/div&gt;
+        &lt;/div&gt;
+        `;
+
+    return element;
+}</pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="match" id="p3">
+      <div class="match-h"><h3>Neighborhood Community Hub: Event Board and Volunteer Sign-Up</h3><span class="result">Completed · Team of 5</span></div>
+      <div class="match-b">
+        <div>
+          <div class="meta">CWEB280 Server-Side Web Development midterm · Team of 5 · Fall 2026</div>
+          <div class="tags"><span>Node.js</span><span>Express</span><span>Handlebars</span><span>TypeORM</span><span>MySQL</span><span>express-validator</span></div>
+          <h4>What was the project?</h4>
+          <p>For our CWEB280 Server-Side Web Development midterm in fall 2026, my team of five built the Neighborhood Community Hub, a website where residents can find local events, services, and community notices. Each of us owned our own section of the site. Mine was the Event Board, which lists upcoming events with the soonest first, and the Volunteer Sign-Up page. At the end, each of us presented and defended our own section in a mock client meeting.</p>
+          <h4>How did I complete it?</h4>
+          <p>The site runs on Node.js and Express, with Handlebars pages and a MySQL database that we reach through TypeORM. My Event Board route loads every event from the database sorted by date. Logged-in residents see a sign-up link, and everyone else is sent to log in, because my routes use our team's login check. The sign-up page reads the event from the link and sends the user back to the board if the event ID is invalid or doesn't exist. When someone signs up, my route uses express-validator to confirm the event ID is a number and the guidelines box was checked. It then compares the event's date with today's date and looks for an existing sign-up in the event_users table. Only when every check passes does it save the new sign-up, and it then shows either a clear error message or a confirmation. My biggest challenge was thinking through every mistake a user could make so the page never breaks.</p>
+          <h4>Why does it matter?</h4>
+          <p>My pages give residents an easy way to volunteer and keep the volunteer list accurate for organizers. It was my first time building a feature that collects information from people and saves it from start to finish. I learned to check every entry before saving it, and presenting my work to a mock client built my confidence explaining my decisions.</p>
+        </div>
+        <div class="code">
+          <p>My Event Board and Volunteer Sign-Up routes (scroll to see all)</p>
+<pre>app.get(<span class="k">"/event"</span>, async (req, res) =&gt; {
+  <span class="c">// Show all events with the soonest event showing first</span>
+  try {
+    const eventRepo = AppDataSource.getRepository(Event);
+    const events = await eventRepo.find({ order: { event_date: <span class="k">"ASC"</span> } });
+    res.render(<span class="k">"event"</span>, {
+      events,
+      title: <span class="k">"Event Board"</span>,
+      currentUser: req.user,
+    });
+  } catch (err) {
+    console.error(err);
+    res.send(<span class="k">"Error Fetching Data"</span>);
+  }
+});
+
+<span class="c">// Sign up</span>
+app.get(<span class="k">"/volunteer"</span>, authorizeCurrentUser, async (req, res) =&gt; {
+  try {
+    const eventRepo = AppDataSource.getRepository(Event);
+    const eventID = parseInt(req.query.event_id);
+
+    <span class="c">// checker: if the eventID is not correct return to event page</span>
+    if (!Number.isInteger(eventID)) {
+      return res.redirect(<span class="k">"/event"</span>);
+    }
+
+    const event = await eventRepo.findOne({ where: { id: eventID } });
+
+    <span class="c">// checker: return to event page if the event does not exist.</span>
+    if (!event) {
+      return res.redirect(<span class="k">"/event"</span>);
+    }
+
+    res.render(<span class="k">"volunteer"</span>, {
+      title: <span class="k">"Volunteer Sign-Up"</span>,
+      event: event,
+      currentUser: req.user,
+    });
+  } catch (err) {
+    console.error(err);
+    res.send(<span class="k">"Error Fetching Data"</span>);
+  }
+});
+
+<span class="c">// Process sign-up: validate, check date and duplicates, then save</span>
+app.post(
+  <span class="k">"/volunteer"</span>,
+  authorizeCurrentUser,
+  [
+    body(<span class="k">"event_id"</span>).isInt().withMessage(<span class="k">"Invalid event"</span>),
+    body(<span class="k">"agree"</span>)
+      .equals(<span class="k">"yes"</span>)
+      .withMessage(<span class="k">"You must agree to the volunteer guidelines to sign up"</span>),
+  ],
+  async (req, res) =&gt; {
+    try {
+      const eventRepo = AppDataSource.getRepository(Event);
+      const eventUserRepo = AppDataSource.getRepository(EventUser);
+      const eventID = parseInt(req.body.event_id);
+
+      <span class="c">// checker: if the eventID is not correct return to event page</span>
+      if (!Number.isInteger(eventID)) {
+        return res.redirect(<span class="k">"/event"</span>);
+      }
+
+      const event = await eventRepo.findOne({ where: { id: eventID } });
+      const eventUser = await eventUserRepo.findOne({
+        where: { event_id: eventID, user_id: req.user.id },
+      });
+
+      <span class="c">// if event does not exist. return to event board</span>
+      if (!event) {
+        return res.redirect(<span class="k">"/event"</span>);
+      }
+
+      <span class="c">// validation checker</span>
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.render(<span class="k">"volunteer"</span>, {
+          title: <span class="k">"Volunteer Sign-Up"</span>,
+          event: event,
+          errors: errors.array(),
+          oldInput: req.body,
+          currentUser: req.user,
+        });
+      }
+
+      <span class="c">// if event is in the past</span>
+      const currentDate = new Date();
+      const YEAR = currentDate.getFullYear();
+      const MONTH = String(currentDate.getMonth() + 1).padStart(2, <span class="k">"0"</span>);
+      const DAY = String(currentDate.getDate()).padStart(2, <span class="k">"0"</span>);
+      const DATE_STRING = String(YEAR + <span class="k">"-"</span> + MONTH + <span class="k">"-"</span> + DAY);
+      if (event.event_date &lt; DATE_STRING) {
+        return res.render(<span class="k">"volunteer"</span>, {
+          title: <span class="k">"Volunteer Sign-Up"</span>,
+          event: event,
+          errors: [{ msg: <span class="k">"This event has already happened"</span> }],
+          oldInput: req.body,
+          currentUser: req.user,
+        });
+      }
+
+      <span class="c">// if already signed up for the event</span>
+      if (eventUser) {
+        return res.render(<span class="k">"volunteer"</span>, {
+          title: <span class="k">"Volunteer Sign-Up"</span>,
+          event: event,
+          errors: [{ msg: <span class="k">"You already signed up for this event"</span> }],
+          oldInput: req.body,
+          currentUser: req.user,
+        });
+      }
+
+      const sign_up = eventUserRepo.create({
+        event_id: eventID,
+        user_id: req.user.id,
+      });
+      await eventUserRepo.save(sign_up);
+
+      <span class="c">// Show success after a successful sign-up</span>
+      return res.render(<span class="k">"volunteer"</span>, {
+        title: <span class="k">"Volunteer Sign-Up"</span>,
+        event: event,
+        success: { msg: <span class="k">"You are signed up for "</span> + event.event_title + <span class="k">"!"</span> },
+        currentUser: req.user,
+      });
+    } catch (err) {
+      console.error(err);
+      res.send(<span class="k">"Could not complete sign-up. Please try again"</span>);
+    }
+  },
+);</pre>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band pad" id="experience">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Career path</span><h2>Experience</h2></div><p>Where I've built the habits I now bring to software: accuracy, clear communication, and putting the customer first.</p></div>
+    <div class="exp">
+      <div>
+        <div class="job now">
+          <h3>CNC Machine Operator</h3>
+          <div class="meta">Alpha Industries · Saskatoon, SK · January 2020 to present</div>
+          <ul>
+            <li>Write and edit basic G-code programs for Haas lathes and mills, adjusting them to produce parts that meet specifications</li>
+            <li>Set up and operate CNC machines, inspecting parts against tolerances to catch defects early</li>
+            <li>Follow documented procedures and safety standards to keep production consistent</li>
+          </ul>
+          <p class="why">Why it matters for development: in G-code, one wrong value ruins a part, which taught me to check my work before it runs. I bring the same care to testing my code.</p>
+        </div>
+        <div class="job">
+          <h3>Guest Services Agent and Reservations Agent</h3>
+          <div class="meta">Hilton Garden Inn Saskatoon Downtown · September 2014 to March 2019</div>
+          <ul>
+            <li>Reviewed 20 to 100 reservation records every day before check-in to catch booking errors and prepare for guests' special requests</li>
+            <li>Produced weekly and monthly group reports that the Sales and Catering team used to plan staffing and events</li>
+            <li>Covered a reservations agent role for over a year, managing group and third-party bookings and monitoring availability to prevent overbooking</li>
+            <li>Served on the Occupational Health and Safety Committee</li>
+          </ul>
+          <p class="why">Why it matters for development: auditing records daily is the same attention to detail that debugging takes, and writing reports for another team taught me to communicate clearly and on time.</p>
+        </div>
+        <div class="job">
+          <h3>Server and Bartender</h3>
+          <div class="meta">Courtyard by Marriott Saskatoon Airport · August 2017 to August 2018</div>
+          <ul>
+            <li>Coordinated with kitchen staff during busy shifts to deliver accurate orders and bills</li>
+          </ul>
+          <p class="why">Why it matters for development: fast-paced teamwork under pressure, the same way a development team works toward a release.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h">Education</div>
+        <div class="edu">
+          <h3>Computer Systems Technology Diploma</h3>
+          <div class="meta">Saskatchewan Polytechnic, Saskatoon · September 2025 to June 2027 (expected)</div>
+          <ul>
+            <li><b>Completed:</b> Java programming, web development (HTML, CSS, JavaScript), Microsoft Access and Excel, operating systems, networking, computer hardware</li>
+            <li><b>Current:</b> C# programming, database SQL, server-side web development, network security, endpoint management (Intune, Entra ID, Windows 365)</li>
+            <li>Team-based Agile projects built to client user stories and acceptance criteria</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pad alt" id="skills">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Loadout</span><h2>Skills</h2></div><p>What I can do, where I've done it, and what it achieved.</p></div>
+    <div class="skillgrid">
+      <div class="slot">
+        <h3>Programming and software development</h3>
+        <ul class="sk">
+          <li>Building a full-stack Next.js, TypeScript, and Supabase web application with my team (ongoing) to track reusable food containers for Saskatchewan Polytechnic Hospitality Services; my containers page, delivered in Release 1, lets staff find overdue or missing containers in seconds.</li>
+          <li>Programmed a multi-client Java chat server with JavaFX, sockets, and threads for a Java course assignment, supporting broadcast messaging and file logging so several users can chat live at once (COSC183).</li>
+          <li>Developed an Android stat-tracker application for a first-year course assignment, using SQLite and RecyclerView to store and display match data, and tested it on the Android Studio emulator (COSC195).</li>
+          <li>Coded craps game logic for a team JavaScript dice games platform using HTML5, CSS, Bootstrap, and json-server, giving players a working game with tested win and loss rules (COSA195).</li>
+        </ul>
+      </div>
+      <div class="slot">
+        <h3>Databases and data</h3>
+        <ul class="sk">
+          <li>Wrote a PostgreSQL view that works out each container's status from its latest transaction, giving the containers page one reliable source of data.</li>
+          <li>Queried MySQL from Java using JDBC to read and save application data.</li>
+          <li>Wrote queries in Microsoft Access to pull information from provided databases, including a 9-table university database with 12,000+ enrollment records, practicing how to find the right data in a large set (CDBM190).</li>
+          <li>Reviewed 20 to 100 hotel reservation records daily to catch booking errors before guests checked in.</li>
+        </ul>
+      </div>
+      <div class="slot">
+        <h3>Tools and testing</h3>
+        <ul class="sk">
+          <li>Tested game behavior with automated Cypress end-to-end tests, catching broken rules before our demos (COSA195).</li>
+          <li>Managed source code with Git and GitHub and ran development environments in Docker, so our team could merge work safely and run the same setup on every machine.</li>
+        </ul>
+      </div>
+      <div class="slot">
+        <h3>Teamwork and problem solving</h3>
+        <ul class="sk">
+          <li>Collaborated with teammates on shared database schemas, user stories, and acceptance criteria, and coordinated with another group whose page linked to mine.</li>
+          <li>Learned Next.js, TypeScript, and Supabase from scratch to deliver a client-facing feature in Release 1.</li>
+          <li>Resolved a mismatch between the status names in our acceptance criteria and the values in our team's database by building the containers page around the table's actual values, so the page worked without changing a teammate's schema.</li>
+        </ul>
+      </div>
+      <div class="slot">
+        <h3>Networking and security</h3>
+        <ul class="sk">
+          <li>Completed coursework in networking and computer hardware, building a foundation in how devices and networks connect.</li>
+          <li>Studying network security (CSEC280) and endpoint management with Microsoft Intune, Entra ID, and Windows 365 (COHS280), learning how organizations protect and manage their devices.</li>
+          <li>Building the sign-in page for our container tracking system with a partner, which separates staff and student access so each person only sees what they should.</li>
+        </ul>
+      </div>
+      <div class="slot">
+        <h3>Customer service and communication</h3>
+        <ul class="sk">
+          <li>Corrected reservation errors and arranged booking requirements before guests arrived, preventing problems at check-in.</li>
+          <li>Served hotel guests at the front desk, handling check-in, check-out, and questions in person and by phone.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="glance">
+      <h3>At a glance</h3>
+      <ul><li>JavaScript</li><li>TypeScript</li><li>Java</li><li>C#</li><li>SQL</li><li>HTML and CSS</li><li>Next.js</li><li>Node.js and Express</li><li>Handlebars</li><li>Bootstrap</li><li>Android</li><li>Supabase (PostgreSQL)</li><li>MySQL</li><li>SQLite</li><li>Microsoft Access</li><li>Cypress</li><li>Git and GitHub</li><li>Docker</li><li>VS Code and Visual Studio</li><li>G-code (Haas lathe and mill)</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band pad" id="interests">
+  <div class="wrap">
+    <div class="sec-h"><div><span class="kick">Off the clock</span><h2>Interests</h2></div><p>What I do when I'm not coding.</p></div>
+    <div class="off">
+      <div class="hobby">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="14" width="44" height="28" rx="14" fill="#c4a7ff"/><rect x="14" y="25" width="10" height="4" rx="1" fill="#0c0a17"/><rect x="17" y="22" width="4" height="10" rx="1" fill="#0c0a17"/><circle cx="37" cy="24" r="2.6" fill="#0c0a17"/><circle cx="42" cy="29" r="2.6" fill="#f06bb4"/><circle cx="37" cy="34" r="2.6" fill="#0c0a17"/><circle cx="32" cy="29" r="2.6" fill="#f06bb4"/></svg>
+        <b>Dota 2</b><span>The game that got me curious about software</span>
+      </div>
+      <div class="hobby">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#ff7a2e"/><g fill="none" stroke="#0c0a17" stroke-width="2.2"><path d="M6 28h44M28 6v44"/><path d="M13 12c8 8 8 24 0 32M43 12c-8 8-8 24 0 32"/></g></svg>
+        <b>Basketball</b><span>Team play and quick decisions</span>
+      </div>
+      <div class="hobby">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#f2eeff" stroke-width="3"><circle cx="14" cy="36" r="10"/><circle cx="42" cy="36" r="10"/><path d="M14 36l10-16h14l4 16M24 20l8 16h10M22 16h6M36 14l2 6" stroke-linejoin="round"/></g><circle cx="32" cy="36" r="2.5" fill="#f06bb4"/></svg>
+        <b>Cycling</b><span>Going for rides on my road bike</span>
+      </div>
+      <div class="hobby">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="26" width="38" height="9" rx="4.5" transform="rotate(-24 29 30)" fill="#f06bb4"/><g stroke="#c4a7ff" stroke-width="2" stroke-linecap="round"><path d="M42 6v10M37 11h10M38.5 7.5l7 7M45.5 7.5l-7 7"/><path d="M14 8v6M11 11h6"/></g></svg>
+        <b>Snowboarding</b><span>Making the most of winter</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band pad" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="tag">Invite to team</span>
+        <h2>Let's <span>connect</span></h2>
+        <p>I'm looking for a junior developer, networking, or cybersecurity role after graduating in June 2027. I'd be glad to hear from you.</p>
+      </div>
+      <div class="lines">
+        <div><span>Email</span><a href="mailto:fabian.laurence@outlook.com">fabian.laurence@outlook.com</a></div>
+        <div><span>Phone</span><b>(306) 361-1459</b></div>
+        <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/laurence-fabian-9b5035433/">laurence-fabian-9b5035433</a></div>
+        <div><span>GitHub</span><a href="https://github.com/laurencefabian">github.com/laurencefabian</a></div>
+        <div><span>Location</span><b>Saskatoon, SK</b></div>
+      </div>
+    </div>
+    <div class="small">© 2026 Laurence Fabian</div>
+  </div>
+</footer>
+
+<script>
+{
+  const items = [
+    ['C-1042','Bowl, large','Available'],
+    ['C-1043','Clamshell','Checked Out'],
+    ['C-1051','Cup, 16 oz','Overdue'],
+    ['C-1057','Bowl, small','Available'],
+    ['C-1063','Clamshell','Missing'],
+    ['C-1068','Cup, 16 oz','Checked Out'],
+  ];
+  const filters = ['All','Available','Checked Out','Overdue','Missing'];
+  let cur = 'All';
+  const chips = document.getElementById('chips'), rows = document.getElementById('rows'), count = document.getElementById('count');
+  const render = () => {
+    chips.innerHTML = filters.map(f => `<button type="button" aria-pressed="${f===cur}" data-f="${f}">${f}</button>`).join('');
+    const shown = items.filter(i => cur==='All' || i[2]===cur);
+    count.textContent = `${shown.length} of ${items.length} containers`;
+    rows.innerHTML = shown.length ? shown.map(([id,m,st]) => `<div class="row"><code>${id}</code><span>${m}</span><b class="pill ${st.split(' ')[0]}">${st}</b></div>`).join('') : '<div class="empty">No containers with this status.</div>';
+  };
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.f; render(); } });
+  render();
+
+  const start = new Date(2025, 8, 1), end = new Date(2027, 5, 15), now = new Date();
+  const pct = Math.max(0, Math.min(1, (now - start) / (end - start)));
+  const yr = now < new Date(2026, 8, 1) ? 1 : 2;
+  document.getElementById('lvl').textContent = pct >= 1 ? 'Graduated' : `Year ${yr} · Progress to graduation`;
+  document.getElementById('xpt').textContent = `${Math.round(pct*100)}%`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { document.getElementById('xpb').style.width = `${pct*100}%`; }));
+}
+</script>
+
+</body>
+</html>
